@@ -2,6 +2,17 @@ cc_library_shared {
     name: "libsynergy_loc_api",
     vendor: true,
 
+    // The MSM8998 QMI prebuilts only provide ARM and ARM64 shared libraries.
+    enabled: false,
+    arch: {
+        arm: {
+            enabled: true,
+        },
+        arm64: {
+            enabled: true,
+        },
+    },
+
     shared_libs: [
         "libcutils",
         "liblog",
